@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from .models import Receipe
 
@@ -17,4 +17,9 @@ def receipes(request):
             receipe_description = receipe_description,
             receipe_name = receipe_name,
         )
-    return render(request, 'vege/receipes.html')
+
+        return redirect('/')
+    queryset = Receipe.objects.all()
+    context = {'receipes': queryset}
+
+    return render(request, 'vege/receipes.html',context)
