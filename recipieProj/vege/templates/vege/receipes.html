@@ -25,7 +25,27 @@
         <button type="submit" class="btn btn-success">Add Receipe</button>
     </form>
 
-    {{receipes}}
+    
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Receipe Name</th>
+      <th scope="col">Receipe Image</th>
+      <th scope="col">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in receipes %}
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{item.receipe_name}}</td>
+      <td>{{item.receipe_image}}</td>
+      <td>{{item.receipe_description}}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
 
 </div>
 {% endblock%}
