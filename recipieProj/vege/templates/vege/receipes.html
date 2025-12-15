@@ -43,10 +43,11 @@
                 <td>{{item.receipe_name}}</td>
                 <td> <img src="/media/{{item.receipe_image}}" style="height:200px"></td>
                 <td>{{item.receipe_description}}</td>
-                <td> <button class="btn btn-danger"><a href="delete-receipe/{{item.id}}/"
+                <td> <button class="btn btn-danger"><a href="{% url 'delete_receipe' item.id %}"
                             style="text-decoration: none;color: black;">Delete</a>
                     </button>
-                    <button class="btn btn-info"><a href="#" style="text-decoration: none;color: black;">Update</a>
+                    <button class="btn btn-info"><a href="{% url 'update_receipe' item.id %}"
+                            style="text-decoration: none;color: black;">Update</a>
                     </button>
                 </td>
 

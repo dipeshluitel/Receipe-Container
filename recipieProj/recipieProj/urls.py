@@ -22,8 +22,9 @@ from django.conf import settings
 from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 
 urlpatterns = [
-    path("", views.receipes , name=""),
+    path("", views.receipes , name="index"),
     path("delete-receipe/<id>/", views.delete_receipe, name="delete_receipe"),
+    path("update-receipe/<id>/", views.update_receipe, name="update_receipe"),
     path('admin/', admin.site.urls),
 ]
 

@@ -28,3 +28,23 @@ def delete_receipe(request,id):
     queryset = Receipe.objects.get(id=id)
     queryset.delete()
     return redirect('/')
+
+
+def update_receipe(request,id):
+    queryset = Receipe.objects.get(id=id)
+    context = {'receipes':queryset}
+    if request.method == "POST":
+        data = request.POST
+
+        receipe_name = data.get('receipe_name')
+        receipe_description = data.get('receipe_description')
+
+        Receipe.objects.filter(id=id).update(
+            receipe_description = receipe_description,
+            receipe_name = receipe_name,
+        )
+
+        return redirect('/')
+
+    return render(request, 'vege/update_receipe.html',context)
+    
