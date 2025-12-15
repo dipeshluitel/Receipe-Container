@@ -23,3 +23,8 @@ def receipes(request):
     context = {'receipes': queryset}
 
     return render(request, 'vege/receipes.html',context)
+
+def delete_receipe(request,id):
+    queryset = Receipe.objects.get(id=id)
+    queryset.delete()
+    return redirect('/')

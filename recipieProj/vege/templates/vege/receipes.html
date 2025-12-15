@@ -25,27 +25,35 @@
         <button type="submit" class="btn btn-success">Add Receipe</button>
     </form>
 
-    
+
     <table class="table">
-  <thead>
-    <tr>
-      <th scope="col">#</th>
-      <th scope="col">Receipe Name</th>
-      <th scope="col">Receipe Image</th>
-      <th scope="col">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for item in receipes %}
-    <tr>
-      <th scope="row">{{forloop.counter}}</th>
-      <td>{{item.receipe_name}}</td>
-      <td> <img src = "/media/{{item.receipe_image}}" style="height:200px"></td>
-      <td>{{item.receipe_description}}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Receipe Name</th>
+                <th scope="col">Receipe Image</th>
+                <th scope="col">Description</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in receipes %}
+            <tr>
+                <th scope="row">{{forloop.counter}}</th>
+                <td>{{item.receipe_name}}</td>
+                <td> <img src="/media/{{item.receipe_image}}" style="height:200px"></td>
+                <td>{{item.receipe_description}}</td>
+                <td> <button class="btn btn-danger"><a href="delete-receipe/{{item.id}}/"
+                            style="text-decoration: none;color: black;">Delete</a>
+                    </button>
+                    <button class="btn btn-info"><a href="#" style="text-decoration: none;color: black;">Update</a>
+                    </button>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
 </div>
 {% endblock%}
