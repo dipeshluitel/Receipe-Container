@@ -40,7 +40,7 @@
     <tr>
       <th scope="row">{{forloop.counter}}</th>
       <td>{{item.receipe_name}}</td>
-      <td>{{item.receipe_image}}</td>
+      <td> <img src = "/media/{{item.receipe_image}}" style="height:200px"></td>
       <td>{{item.receipe_description}}</td>
     </tr>
     {% endfor %}
