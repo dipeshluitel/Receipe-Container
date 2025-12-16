@@ -1,6 +1,6 @@
 {% extends "base.html "%}
 {% block start %}
-<div class="container">
+<div class="container mt-4">
 
     <form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
         {% csrf_token %}
@@ -24,6 +24,22 @@
         </div>
         <button type="submit" class="btn btn-success">Add Receipe</button>
     </form>
+    <hr>
+    <div class="mt-5 mb-4">
+        <div class="mx-auto col-6">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Search Receipe</label>
+                    <input name="search" type="text" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp">
+                </div>
+                <button class="btn btn-primary">
+                    Search
+                </button>
+            </form>
+        </div>
+    </div>
+
 
 
     <table class="table">
