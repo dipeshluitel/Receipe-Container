@@ -11,12 +11,18 @@
     </div>
 
     <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Receipe Sample Image</label>
+        <input name="receipe_image" type="file" class="form-control" id="exampleInputEmail1"
+            aria-describedby="emailHelp" accept="Image/*">
+    </div>
+
+    <div class="mb-3">
         <label for="exampleInputPassword1" class="form-label">Description</label>
         <textarea name=" receipe_description" class=" form-control" id="exampleInputPassword1">{{receipes.receipe_description}} 
             </textarea>
     </div>
-    <button type="submit" class="btn btn-success">Update</button>
-    <button type="Cancel" class="btn btn-info"><a href="{% url 'index' %}"
+    <button type="submit" class="btn btn-success mb-1">Update</button>
+    <button type="Cancel" class="btn btn-info mb-1"><a href="{% url 'index' %}"
             style="color: black;text-decoration: none;">Cancel</a></button>
 </form>
 {% endblock %}
