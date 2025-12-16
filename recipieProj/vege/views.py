@@ -20,8 +20,11 @@ def receipes(request):
 
         return redirect('/')
     queryset = Receipe.objects.all()
-    context = {'receipes': queryset}
 
+    if request.GET.get('search'):
+        queryset = queryset.filter(receipe_name__icontains = request.GET.get('search'))
+
+    context = {'receipes': queryset}
     return render(request, 'vege/receipes.html',context)
 
 def delete_receipe(request,id):

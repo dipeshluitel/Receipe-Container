@@ -2,7 +2,7 @@
 {% block start %}
 <div class="container mt-4">
 
-    <form class="col-6 mx-auto card p-3 shadow-lg" method="post" enctype="multipart/form-data">
+    <form class="col-6 mx-auto card p-3 shadow-lg" enctype="multipart/form-data" method="post">
         {% csrf_token %}
         <h2>Add Receipe</h2>
         <hr>
@@ -27,7 +27,8 @@
     <hr>
     <div class="mt-5 mb-4">
         <div class="mx-auto col-6">
-            <form method="post">
+            <form>
+                {% csrf_token %}
                 <div class="mb-3">
                     <label for="exampleInputEmail1" class="form-label">Search Receipe</label>
                     <input name="search" type="text" class="form-control" id="exampleInputEmail1"
