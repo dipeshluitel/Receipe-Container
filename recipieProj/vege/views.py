@@ -52,4 +52,10 @@ def update_receipe(request,id):
         return redirect('/')
 
     return render(request, 'vege/update_receipe.html',context)
+
+def login_page(request):
+    return render(request,'vege/login.html')
+
+def register_page(request):
+    return render(request,'vege/register.html')
     
