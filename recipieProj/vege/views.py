@@ -1,6 +1,8 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from .models import Receipe
+from django.contrib.auth.models import User
+from django.contrib import messages
 
 # Create your views here.
 def receipes(request):
@@ -57,5 +59,29 @@ def login_page(request):
     return render(request,'vege/login.html')
 
 def register_page(request):
+    if request.method == "POST":
+        info = request.POST
+        first_name = info.get('first_name')
+        last_name = info.get('last_name')
+        username = info.get('username')
+        password = info.get('password')
+
+        user = User.objects.filter(username = username)
+
+        if user.exists():
+            messages.info(request, "Username already exists")
+            return redirect('/register/')
+            
+
+        user = User.objects.create(
+            first_name = first_name,
+            last_name = last_name,
+            username = username,
+        )
+        user.set_password(password)
+        user.save()
+        messages.info(request, "Registered Successfully")
+        return redirect('/register/')
+
     return render(request,'vege/register.html')
     
