@@ -27,6 +27,7 @@ urlpatterns = [
     path("update-receipe/<id>/", views.update_receipe, name="update_receipe"),
     path('admin/', admin.site.urls),
     path('login/',views.login_page,name='login_page'),
+    path('logout/',views.logout_page,name='logout_page'),
     path('register/',views.register_page,name='register_page'),
 ]
 

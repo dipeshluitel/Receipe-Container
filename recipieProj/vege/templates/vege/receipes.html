@@ -1,6 +1,8 @@
 {% extends "base.html "%}
 {% block start %}
 <div class="container mt-4">
+    {{request.user.username}}
+
 
     <form class="col-6 mx-auto card p-3 shadow-lg" enctype="multipart/form-data" method="post">
         {% csrf_token %}

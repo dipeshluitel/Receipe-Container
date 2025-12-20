@@ -3,8 +3,11 @@ from django.http import HttpResponse
 from .models import Receipe
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.contrib.auth import authenticate,login,logout
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+@login_required(login_url='/login/')
 def receipes(request):
     # return HttpResponse("Hello")
     if request.method == "POST":
@@ -29,12 +32,14 @@ def receipes(request):
     context = {'receipes': queryset}
     return render(request, 'vege/receipes.html',context)
 
+@login_required(login_url='/login/')
 def delete_receipe(request,id):
     queryset = Receipe.objects.get(id=id)
     queryset.delete()
     return redirect('/')
 
 
+@login_required(login_url='/login/')
 def update_receipe(request,id):
     queryset = Receipe.objects.get(id=id)
     context = {'receipes':queryset}
@@ -56,6 +61,27 @@ def update_receipe(request,id):
     return render(request, 'vege/update_receipe.html',context)
 
 def login_page(request):
+
+    if request.method == "POST":
+        info = request.POST
+        username = info.get('username')
+        password = info.get('password')
+
+        if not User.objects.filter(username = username).exists():
+            messages.error(request, 'Invalid Username')
+            return redirect('/login/')
+        
+        user = authenticate(username = username, password = password)
+
+        if user is None:
+            messages.error(request, 'Invalid Password') 
+            return redirect('/login/')
+        
+        else:
+            login(request,user)
+            return redirect('/')
+
+
     return render(request,'vege/login.html')
 
 def register_page(request):
@@ -84,4 +110,9 @@ def register_page(request):
         return redirect('/register/')
 
     return render(request,'vege/register.html')
+
+
+def logout_page(request):
+    logout(request)
+    return redirect('/login/')
     
